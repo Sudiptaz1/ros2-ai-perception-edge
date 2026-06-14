@@ -1,0 +1,33 @@
+camera_publisher_node:
+  ros__parameters:
+    image_source: "0"
+    camera_frame_id: "camera_link"
+    publish_fps: 15.0
+    image_width: 640
+    image_height: 480
+
+perception_node:
+  ros__parameters:
+    detector_type: "color"
+    onnx_model_path: ""
+    confidence_threshold: 0.35
+    hsv_lower: [5, 90, 90]
+    hsv_upper: [40, 255, 255]
+    min_area_px: 600
+    known_object_height_m: 0.30
+    focal_length_px: 700.0
+    publish_annotated_image: true
+    input_topic: "/camera/image_raw"
+
+safety_supervisor_node:
+  ros__parameters:
+    min_obstacle_distance_m: 1.2
+    min_stop_area_px: 12000
+    max_detection_age_sec: 0.75
+    pass_through_when_clear: true
+    raw_cmd_topic: "/cmd_vel_raw"
+    safe_cmd_topic: "/cmd_vel_safe"
+
+performance_monitor_node:
+  ros__parameters:
+    report_period_sec: 5.0

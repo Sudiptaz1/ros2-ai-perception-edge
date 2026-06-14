@@ -1,0 +1,17 @@
+services:
+  ros2-ai-perception-edge:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.humble
+    image: ros2-ai-perception-edge:humble
+    network_mode: host
+    privileged: true
+    volumes:
+      - /dev:/dev
+    command:
+      - ros2
+      - launch
+      - ros2_ai_perception_edge
+      - perception_edge.launch.py
+      - image_source:=0
+      - detector_type:=color

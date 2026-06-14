@@ -1,0 +1,27 @@
+FROM osrf/ros:humble-desktop
+
+SHELL ["/bin/bash", "-c"]
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3-colcon-common-extensions \
+    python3-opencv \
+    python3-pip \
+    ros-humble-cv-bridge \
+    ros-humble-geometry-msgs \
+    ros-humble-rqt-image-view \
+    ros-humble-sensor-msgs \
+    ros-humble-std-msgs \
+    v4l-utils \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /ros2_ws/src/ros2-ai-perception-edge
+COPY . .
+
+WORKDIR /ros2_ws
+RUN source /opt/ros/humble/setup.bash && colcon build --packages-select ros2_ai_perception_edge
+
+COPY docker/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["ros2", "launch", "ros2_ai_perception_edge", "perception_edge.launch.py", "image_source:=0", "detector_type:=color"]

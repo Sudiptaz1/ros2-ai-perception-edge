@@ -1,0 +1,17 @@
+[Unit]
+Description=ROS2 AI Perception Edge Stack
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/ros2_ws
+Environment=ROS_DOMAIN_ID=0
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/bin/bash -lc 'source /opt/ros/humble/setup.bash && source /home/ubuntu/ros2_ws/install/setup.bash && ros2 launch ros2_ai_perception_edge perception_edge.launch.py image_source:=0 detector_type:=color'
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

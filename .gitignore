@@ -1,0 +1,30 @@
+# ROS2 / colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Models and runtime artifacts
+models/*.onnx
+models/*.engine
+models/*.pt
+*.bag
+*.db3
+*.mp4
+*.avi
+*.mkv
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
